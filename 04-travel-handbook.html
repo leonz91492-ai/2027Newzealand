@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2027 紐西蘭南島親子自駕旅遊手冊</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --card: #FFFFFF;
+      --card-soft: #FAF8F3;
+      --ink: #2B3438;
+      --muted: #5F6D73;
+      --border: #E2DDD2;
+      --tekapo: #5B899B;
+      --tekapo-soft: #EAF2F5;
+      --sage: #6C8B74;
+      --sage-soft: #ECF3EE;
+      --terra: #C6735B;
+      --terra-soft: #FBF0EC;
+      --amber: #C99746;
+      --amber-soft: #FDF6E8;
+      --danger: #B84A39;
+      --danger-soft: #FDECE9;
+      --shadow: 0 4px 16px rgba(43, 52, 56, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 60px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #4E7A8C 0%, #6C8B74 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .hero-meta {
+      font-size: 13.5px;
+      opacity: 0.94;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+    .emergency-strip {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.25);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .emergency-pill {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Sticky Tab Bar */
+    .tabs {
+      position: sticky;
+      top: 8px;
+      z-index: 50;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--tekapo);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(91,137,155,0.3);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      color: var(--tekapo);
+    }
+    .subtle { font-size: 13px; color: var(--muted); }
+
+    /* Day Pills & Action Row */
+    .day-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: var(--tekapo-soft); border-color: var(--tekapo); }
+
+    .day-jump {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .day-jump::-webkit-scrollbar { display: none; }
+    .jump-pill {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--tekapo);
+      text-decoration: none;
+    }
+
+    /* Day Accordion */
+    .day-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .day-header {
+      width: 100%;
+      background: var(--card);
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-header:hover { background: var(--card-soft); }
+    .day-badge {
+      display: inline-block;
+      background: var(--tekapo);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .day-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .day-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .chev {
+      font-size: 14px;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .day-card.open .chev { transform: rotate(180deg); }
+    .day-body {
+      display: none;
+      padding: 4px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .day-card.open .day-body { display: block; }
+
+    /* Timeline Stops */
+    .stop {
+      position: relative;
+      padding: 11px 0 11px 16px;
+      border-left: 2px solid var(--tekapo-soft);
+    }
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 17px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--tekapo);
+      border: 2px solid #fff;
+    }
+    .stop-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stop-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tekapo);
+      background: var(--tekapo-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .stop-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .stop-desc {
+      font-size: 13.5px;
+      color: #3D484D;
+      margin: 2px 0 6px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tag-veg { background: var(--sage-soft); color: #3D6247; }
+    .tag-warn { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--amber-soft); color: #8A6017; }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tekapo);
+      background: var(--tekapo-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .map-btn:hover { background: var(--tekapo); color: #fff; }
+
+    .stay-box {
+      margin-top: 10px;
+      background: var(--card-soft);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Checklists */
+    .progress-wrap {
+      background: var(--border);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--sage);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 6px;
+      border-bottom: 1px solid #F0ECE3;
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--sage);
+      flex: 0 0 auto;
+    }
+    .chk-item.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Alert boxes */
+    .alert {
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+    .alert-warn { background: var(--danger-soft); border-left: 4px solid var(--danger); }
+    .alert-veg { background: var(--sage-soft); border-left: 4px solid var(--sage); }
+    .alert-info { background: var(--amber-soft); border-left: 4px solid var(--amber); }
+
+    /* Show-to-staff card */
+    .show-card {
+      background: #233036;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .show-card-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #A7C7D4;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .show-card-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--card-soft);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .tabs, .day-controls, .day-jump, .btn-sm { display: none !important; }
+      .panel { display: block !important; page-break-inside: avoid; }
+      .day-body { display: block !important; }
+      .hero { background: #4E7A8C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-tag">2027 紐西蘭南島親子自駕手冊（可離線使用）</div>
+      <h1>南島 15 天親子自然＆奶蛋素漫遊</h1>
+      <div class="hero-meta">
+        <span>📅 2027/01/22（五）— 02/05（五）</span>
+        <span>👨‍👩‍👧‍👦 2 大 2 小（姊 11 歲 142cm｜弟 8 歲 143cm）</span>
+        <span>🥗 全家奶蛋素</span>
+        <span>🚗 1/24 10:00 取車 → 2/4 15:00–17:00 還車</span>
+      </div>
+      <div class="emergency-strip">
+        <a class="emergency-pill" href="tel:111">🚨 報警/救護 111</a>
+        <a class="emergency-pill" href="tel:0800611116">🩺 健康專線 0800 611 116</a>
+        <a class="emergency-pill" href="tel:+64274495300">🇹🇼 駐紐代表處 +64 27 449 5300</a>
+      </div>
+    </header>
+
+    <!-- Nav Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="itinerary">📅 每日行程</button>
+      <button class="tab-btn" data-tab="booking">✅ 行前與訂票</button>
+      <button class="tab-btn" data-tab="food">🥗 奶蛋素食</button>
+      <button class="tab-btn" data-tab="packing">🎒 打包與雨備</button>
+      <button class="tab-btn" data-tab="stay">🏨 住宿航班預算</button>
+    </nav>
+
+    <!-- PANEL 1: ITINERARY -->
+    <section id="tab-itinerary" class="panel active">
+      <div class="day-controls">
+        <span class="subtle">點擊每日標題展開細節，點藍色按鈕開 Google Maps</span>
+        <div>
+          <button class="btn-sm" id="expandAll">全部展開</button>
+          <button class="btn-sm" id="collapseAll">全部收合</button>
+        </div>
+      </div>
+
+      <div class="day-jump">
+        <a class="jump-pill" href="#d0">D0</a><a class="jump-pill" href="#d1">D1</a>
+        <a class="jump-pill" href="#d2">D2</a><a class="jump-pill" href="#d3">D3</a>
+        <a class="jump-pill" href="#d4">D4</a><a class="jump-pill" href="#d5">D5</a>
+        <a class="jump-pill" href="#d6">D6</a><a class="jump-pill" href="#d7">D7</a>
+        <a class="jump-pill" href="#d8">D8</a><a class="jump-pill" href="#d9">D9</a>
+        <a class="jump-pill" href="#d10">D10</a><a class="jump-pill" href="#d11">D11</a>
+        <a class="jump-pill" href="#d12">D12</a><a class="jump-pill" href="#d13">D13</a>
+        <a class="jump-pill" href="#d14">D14</a>
+      </div>
+
+      <div id="daysContainer"></div>
+    </section>
+
+    <!-- PANEL 2: BOOKING & TIMELINE -->
+    <section id="tab-booking" class="panel">
+      <div class="alert alert-warn">
+        <strong>⚠️ D1 奧克蘭轉機緊湊提醒（12:00 抵 AKL → 14:10 飛 CHC）：</strong><br>
+        弟弟 8 歲未滿 10 歲<strong>不能走 eGate</strong>，下機請全家一起排人工護照查驗 → 領全部行李過 MPI 檢疫 → 國際航廈內 Air NZ 國內轉機櫃檯託運（距起飛大於 60 分鐘）→ 走綠線/接駁車去國內航廈。<strong>請勿帶易觸發開箱檢查的零食乾貨，且務必刷淨鞋底泥土！</strong>
+      </div>
+
+      <div class="card">
+        <h2>📋 行前預約與倒數清單（勾選自動記憶）</h2>
+        <div class="subtle" id="bookingProgressText">完成 0 / 0</div>
+        <div class="progress-wrap"><div class="progress-bar" id="bookingProgressBar"></div></div>
+        <div id="bookingChecklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>🎟️ 重點預訂網址與費用一覽</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>項目</th><th>管道／備註</th><th>估算費用（2 大 2 小）</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>NZeTA＋IVL</strong></td>
+                <td>使用官方 <strong>NZeTA App</strong>（比網頁版每人省 NZ$6）</td>
+                <td>NZ$468（約 NT$8,310）</td>
+              </tr>
+              <tr>
+                <td><strong>基督城機場租車</strong></td>
+                <td>1/24 10:00 取 → 2/4 15:00–17:00 還（算 12 天），含 Zero Excess 全險＋玻璃輪胎險</td>
+                <td>約 NZ$1,800–2,500</td>
+              </tr>
+              <tr>
+                <td><strong>Tekapo 觀星（5 歲+）</strong></td>
+                <td><a href="https://www.darkskyproject.co.nz/" target="_blank">darkskyproject.co.nz</a>（選 <strong>Crater Experience</strong>；Mt John 限 10 歲+ 不可選）</td>
+                <td>約 NZ$320–380</td>
+              </tr>
+              <tr>
+                <td><strong>Skyline + Luge</strong></td>
+                <td><a href="https://www.queenstown.skyline.co.nz/" target="_blank">queenstown.skyline.co.nz</a>（兩位孩子皆達 135cm/7歲+ 可全線獨自騎乘）</td>
+                <td>3 趟套票約 NZ$334</td>
+              </tr>
+              <tr>
+                <td><strong>Oamaru 藍企鵝</strong></td>
+                <td><a href="https://www.penguins.co.nz/" target="_blank">penguins.co.nz</a>（2 月初日落約 21:05，選 2/2 或 2/3 晚場）</td>
+                <td>家庭票約 NZ$145</td>
+              </tr>
+              <tr>
+                <td><strong>NZTD 入境申報</strong></td>
+                <td><a href="https://www.travellerdeclaration.govt.nz/" target="_blank">travellerdeclaration.govt.nz</a>（起飛前 24 小時內免費送出）</td>
+                <td>免費</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: VEGETARIAN GUIDE -->
+    <section id="tab-food" class="panel">
+      <div class="show-card">
+        <div class="show-card-label">出示給店員看｜奶蛋素英語溝通卡</div>
+        <p class="show-card-text">“We are lacto-ovo vegetarian — no meat, no fish/seafood, no fish sauce, and no dashi/chicken broth, please. Eggs and dairy are okay.”</p>
+        <div style="font-size:13px; color:#D5E3E8;">點炸薯條加問：<strong>“Are the fries cooked in vegetable oil (not beef tallow)?”</strong></div>
+      </div>
+
+      <div class="alert alert-veg">
+        <strong>🛒 採買黃金法則：</strong> D2 取車後先在基督城機場旁 <code>Woolworths (Spitfire Square)</code> 或 <code>PAK'nSAVE Riccarton</code> 買齊 4 天早餐與自炊食材＋買一個後車廂保冷袋；小鎮 Four Square 價格高且選擇少。
+      </div>
+
+      <div class="card">
+        <h2>🍽️ 各城鎮奶蛋素認證餐廳（含公休日避雷）</h2>
+        <div id="foodList"></div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: PACKING & CONTINGENCY -->
+    <section id="tab-packing" class="panel">
+      <div class="card">
+        <div class="day-controls" style="margin-bottom:4px;">
+          <h2 style="margin:0;">🎒 夏季南島親子打包清單</h2>
+          <button class="btn-sm" id="resetPacking">重置勾選</button>
+        </div>
+        <div class="subtle" id="packingProgressText">完成 0 / 0</div>
+        <div class="progress-wrap"><div class="progress-bar" id="packingProgressBar"></div></div>
+        <div id="packingChecklist"></div>
+      </div>
+
+      <div class="card">
+        <h2>🌧️ 各站雨天／封路室內備案</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>區域</th><th>晴天主力</th><th>雨天／封閉室內替代方案</th></tr></thead>
+            <tbody>
+              <tr><td><strong>特卡波</strong></td><td>教堂、Mt John、觀星團</td><td><strong>Tekapo Springs</strong> 室內泡湯、<strong>Dark Sky Experience</strong> 室內展覽</td></tr>
+              <tr><td><strong>庫克山</strong></td><td>Hooker Valley / Tasman 步道</td><td><strong>DOC 遊客中心展覽</strong>、Sir Edmund Hillary 3D 劇院</td></tr>
+              <tr><td><strong>瓦納卡</strong></td><td>Diamond Lake 健行、湖畔</td><td><strong>Puzzling World（迷宮世界）</strong>（親子超愛）、Cinema Paradiso</td></tr>
+              <tr><td><strong>皇后鎮</strong></td><td>Luge、Glenorchy、花園</td><td><strong>Kiwi Park</strong> 看奇異鳥、TSS Earnslaw 蒸汽船室內艙</td></tr>
+              <tr><td><strong>奧瑪魯</strong></td><td>Moeraki 大圓石、藍企鵝</td><td><strong>Steampunk HQ 蒸汽龐克總部</strong>（全室內）、維多利亞室內小店</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🚑 醫療、理賠與緊急連絡</h2>
+        <ul style="margin:6px 0; padding-left:20px; font-size:13.5px;">
+          <li><strong>報警／消防／救護車</strong>：手機免費直撥 <code>111</code></li>
+          <li><strong>24 小時免費健康諮詢</strong>：<code>0800 611 116</code>（Healthline NZ）</li>
+          <li><strong>駐紐西蘭代表處（轄區含整個南島）</strong>：急難電話 <code>+64 27 449 5300</code>（紐西蘭境內撥 <code>0274 495 300</code>）</li>
+          <li><strong>駐奧克蘭辦事處（轉機突發協助）</strong>：急難電話 <code>+64 27 271 2700</code></li>
+          <li><strong>外交部旅外急難專線</strong>：<code>+886-800-085-095</code></li>
+          <li><strong>藥局搜尋</strong>：<a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacy+Unichem+New+Zealand" target="_blank">📍 找附近 Pharmacy</a></li>
+          <li><strong>保險理賠</strong>：就醫、延誤或車損務必索取英文診斷書、明細收據正本或延誤證明。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PANEL 5: STAY, FLIGHTS, BUDGET -->
+    <section id="tab-stay" class="panel">
+      <div class="card">
+        <h2>✈️ 紐西蘭航空聯程航班</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>航段</th><th>班號</th><th>時間（當地）</th><th>重點提醒</th></tr></thead>
+            <tbody>
+              <tr><td>1/22–23 去程</td><td>NZ78</td><td>TPE 20:20 → AKL 12:00</td><td>事先選 4 份 VLML 奶蛋素餐；轉機僅 2h10m</td></tr>
+              <tr><td>1/23 國內段</td><td>NZ547</td><td>AKL 14:10 → CHC 15:35</td><td>8 歲弟須走人工查驗；領行李檢疫再轉國內航廈</td></tr>
+              <tr><td>2/5 回程國內</td><td>NZ548</td><td>CHC 09:00 → AKL 10:25</td><td>06:45 離店；確認行李條直掛 TPE</td></tr>
+              <tr><td>2/5 回程國際</td><td>NZ77</td><td>AKL 12:20 → TPE 18:35</td><td>轉機 1h55m，下機立刻前往國際航廈</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏨 7 段已確認住宿（附地圖導航）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>區域／飯店</th><th>入住／退房</th><th>地圖</th></tr></thead>
+            <tbody>
+              <tr><td>1/23–24</td><td><strong>基督城機場</strong><br>Sudima Christchurch Airport</td><td>14:00 / 11:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Sudima+Christchurch+Airport" target="_blank">📍 導航</a></td></tr>
+              <tr><td>1/24–26</td><td><strong>特卡波</strong><br>Tekapo Luxury Apartments</td><td>15:00 / 10:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Tekapo+Luxury+Apartments+Lake+Tekapo" target="_blank">📍 導航</a></td></tr>
+              <tr><td>1/26–28</td><td><strong>Twizel</strong><br>Colonial Motel</td><td>14:00 / 10:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Colonial+Motel+Twizel" target="_blank">📍 導航</a></td></tr>
+              <tr><td>1/28–30</td><td><strong>Albert Town / 瓦納卡</strong><br>Alpine Junction Townhouse Apartments</td><td>15:00 / 10:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Alpine+Junction+Albert+Town+Wanaka" target="_blank">📍 導航</a></td></tr>
+              <tr><td>1/30–2/2</td><td><strong>皇后鎮</strong><br>Turner Heights Townhouses</td><td>14:00 / 10:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Turner+Heights+Townhouses+Queenstown" target="_blank">📍 導航</a></td></tr>
+              <tr><td>2/2–4</td><td><strong>奧瑪魯</strong><br>ASURE Ambassador Motor Lodge</td><td>14:00 / 10:00</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ASURE+Ambassador+Motor+Lodge+Oamaru" target="_blank">📍 導航</a></td></tr>
+              <tr><td>2/4–5</td><td><strong>基督城機場</strong><br>Sudima Christchurch Airport</td><td>14:00 / 06:45 離店</td><td><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Sudima+Christchurch+Airport" target="_blank">📍 導航</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💰 彈性花費估算（1 NZD ≈ 17.75 TWD｜不含已付機酒）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>項目</th><th>紐幣（NZD）</th><th>約略台幣（TWD）</th></tr></thead>
+            <tbody>
+              <tr><td>NZeTA＋IVL（4 人 App）</td><td>NZ$468</td><td>NT$8,310</td></tr>
+              <tr><td>12 天租車＋Zero Excess 全險</td><td>NZ$1,800–2,500</td><td>NT$31,950–44,375</td></tr>
+              <tr><td>油資（約 1,550 km，91 ~NZ$2.93/L）</td><td>NZ$400–430</td><td>NT$7,100–7,630</td></tr>
+              <tr><td>三大門票（觀星＋Luge＋藍企鵝）</td><td>NZ$800–900</td><td>NT$14,200–15,975</td></tr>
+              <tr><td>餐飲與超市採買（13 天）</td><td>NZ$1,800–2,400</td><td>NT$31,950–42,600</td></tr>
+              <tr><td>伴手禮與購物預留</td><td>NZ$500–1,000</td><td>NT$8,875–17,750</td></tr>
+              <tr><td><strong>合計（在紐彈性花費）</strong></td><td><strong>NZ$5,768–7,698</strong></td><td><strong>NT$102,385–136,640</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        id: "d0", badge: "D0", title: "1/22（五）台北出發 → 飛往奧克蘭",
+        sub: "航班 20:20 NZ78 TPE→AKL｜住機上",
+        stay: "夜宿紐航機上（已選 4 份 VLML 奶蛋素餐）",
+        stops: [
+          { time: "17:50", name: "桃園機場報到", desc: "確認 4 人 NZeTA 已核准、NZTD 數位申報已於起飛前 24 小時內完成、行動電源放隨身行李。", tags: [{t:"warn", text:"鞋底須刷洗零泥土"}] },
+          { time: "20:20", name: "NZ78 起飛（飛行 10h40m）", desc: "給孩子準備耳塞／頸枕／小毯子，吃飽早點補眠。", tags: [{t:"veg", text:"機上 VLML 奶蛋素"}] }
+        ]
+      },
+      {
+        id: "d1", badge: "D1", title: "1/23（六）AKL 緊湊轉機 → 基督城機場休息",
+        sub: "AKL 12:00 轉 14:10 NZ547 → 15:35 抵 CHC",
+        stay: "Sudima Christchurch Airport（14:00 可入住）", stayMap: "Sudima Christchurch Airport",
+        stops: [
+          { time: "12:00", name: "抵達 AKL 國際航廈（轉機僅 2h10m）", desc: "因 8 歲弟未滿 10 歲，全家一起排人工護照查驗 → 領行李過生物檢疫 → 國際航廈內 Air NZ 國內轉機櫃檯寄掛行李 → 走綠線/接駁車 10-15 分到國內航廈過安檢。", map: "Auckland Airport Domestic Terminal", tags: [{t:"warn", text:"不可攜帶違禁零食蔬果"}] },
+          { time: "15:35", name: "抵達基督城 CHC → 入住 Sudima", desc: "下午正常入住（非晚到）；放行李後在附近休息吃晚餐，養足精神。", map: "Sudima Christchurch Airport", tags: [{t:"veg", text:"Spitfire Square 蔬食/飯店"}] }
+        ]
+      },
+      {
+        id: "d2", badge: "D2", title: "1/24（日）取車 → 超市大採買 → Fairlie → 特卡波",
+        sub: "約 230 km｜純車程 3–3.5 小時｜順路採買未來 4 天食材",
+        stay: "Tekapo Luxury Apartments（15:00 入住，有廚房）", stayMap: "Tekapo Luxury Apartments",
+        stops: [
+          { time: "10:00", name: "基督城機場取車", desc: "領車、檢查車況外觀並確認 Zero Excess 全險與 2 位孩子安全帶高度（可加裝自備輕便增高墊）。", map: "Christchurch Airport Rental Cars", tags: [{t:"warn", text:"D-30 急需訂車！"}] },
+          { time: "10:45", name: "大型超市補貨（機場旁或 Riccarton）", desc: "建議去 Woolworths (Spitfire Square) 或 PAK'nSAVE Riccarton 買保冷袋＋4 天份早餐、水果與奶蛋素食材。", map: "PAK'nSAVE Riccarton Christchurch", tags: [{t:"veg", text:"關鍵補給站"}] },
+          { time: "13:30", name: "Fairlie Bakehouse 午餐", desc: "SH8 必停！點 Creamy Hearty Vegetable Pie（奶蛋素起司蔬菜派）或 Vegan Pie。", map: "Fairlie Bakehouse", tags: [{t:"veg", text:"奶蛋素蔬菜派"}] },
+          { time: "15:00", name: "入住特卡波＆湖畔散步", desc: "傍晚散步到好牧羊人教堂；注意週日 Kohan 無晚餐，晚上公寓自炊或吃 Dolce Pizza。", map: "Church of the Good Shepherd Lake Tekapo", tags: [{t:"warn", text:"Kohan 週日無晚餐"}] }
+        ]
+      },
+      {
+        id: "d3", badge: "D3", title: "1/25（一）特卡波湖區慢遊＋親子觀星",
+        sub: "當日約 10–40 km｜觀星改報 5 歲+ 場次",
+        stay: "續住 Tekapo Luxury Apartments", stayMap: "Tekapo Luxury Apartments",
+        stops: [
+          { time: "09:30", name: "Mt John 白天觀景 & Astro Cafe", desc: "開車上山（閘口另付過路費約 NZ$8）俯瞰牛奶藍湖泊；若體力好可走一段山頂環線。", map: "Astro Cafe Mount John Tekapo", tags: [{t:"info", text:"早上午光順光好拍"}] },
+          { time: "13:30", name: "The Greedy Cow 午茶＆湖畔休息", desc: "享用地道蔬食早午餐或回公寓午休；雨備可去 Tekapo Springs 白天泡湯。", map: "The Greedy Cow Cafe Tekapo", tags: [{t:"veg", text:"蔬食早午餐友善"}] },
+          { time: "18:00", name: "Kohan Restaurant 晚餐", desc: "週一晚上有開！點蔬菜天婦羅/酪梨壽司捲（記得確認醬汁不含柴魚 dashi）。", map: "Kohan Restaurant Lake Tekapo", tags: [{t:"veg", text:"先確認不含柴魚高湯"}] },
+          { time: "夜間", name: "Dark Sky Crater Experience 觀星團", desc: "因 8 歲弟未滿 10 歲，改參加滿 5 歲即可的火山口觀星團（需提前訂票，穿防風厚衣）。", map: "Dark Sky Project Lake Tekapo", tags: [{t:"warn", text:"須提前預訂 5歲+ 團"}] }
+        ]
+      },
+      {
+        id: "d4", badge: "D4", title: "1/26（二）特卡波 → 庫克山冰河短步道 → Twizel",
+        sub: "約 170 km｜先把短步道走完，主力留給 D5 早鳥",
+        stay: "Colonial Motel Twizel（14:00 入住）", stayMap: "Colonial Motel Twizel",
+        stops: [
+          { time: "09:30", name: "Lake Pukaki 觀景台", desc: "看湛藍湖水與庫克山倒影（注意素食者不吃鮭魚的話以拍照＋賞景為主）。", map: "Lake Pukaki Visitor Centre", tags: [{t:"info", text:"免費絕景"}] },
+          { time: "11:15", name: "Tasman Glacier Viewpoint 冰河短步道", desc: "40–60 分鐘往返階梯，看冰河湖與浮冰！午餐於 Old Mountaineers' Cafe 或野餐。", map: "Tasman Glacier Viewpoint Car Park", tags: [{t:"veg", text:"Old Mountaineers 湯/輕食"}] },
+          { time: "14:30", name: "入住 Twizel Colonial Motel", desc: "週二 Mint Folk & Co. 只開到 15:30，晚上推薦吃鎮上印度素食咖哩或自炊。", map: "Indian restaurant Twizel", tags: [{t:"warn", text:"Mint Folk 週二無晚餐"}] }
+        ]
+      },
+      {
+        id: "d5", badge: "D5", title: "1/27（三）庫克山早鳥主力健行：Hooker Valley",
+        sub: "Twizel↔Mt Cook 約 130 km 往返｜早起避開吊橋排隊",
+        stay: "續住 Colonial Motel Twizel", stayMap: "Colonial Motel Twizel",
+        stops: [
+          { time: "07:45", name: "Twizel 早出發直奔 White Horse Hill", desc: "搶在 09:00 前進場，避開 10:00 後停車場客滿及第一吊橋限 20 人通行的人龍。", map: "White Horse Hill Campground and Parking", tags: [{t:"warn", text:"務必早出發＋帶足水糧"}] },
+          { time: "08:45", name: "Hooker Valley Track（10 km 往返）", desc: "2026/7 已全面重開新吊橋！平緩好走約 3–3.5 小時，終點看冰河湖與山峰，帶野餐午餐。", map: "Hooker Valley Track Start", tags: [{t:"info", text:"2026 已全面通車開放"}] },
+          { time: "13:30", name: "DOC 遊客中心 → 回 Twizel 晚餐", desc: "逛免費高山展覽後回 Twizel；今晚週三 Mint Folk & Co. 開到 23:00，可安排前往！", map: "Mint Folk Co Twizel", tags: [{t:"veg", text:"週三 Mint Folk 有開晚餐"}] }
+        ]
+      },
+      {
+        id: "d6", badge: "D6", title: "1/28（四）Twizel → Lindis Pass → 瓦納卡",
+        sub: "約 145 km｜純車程 2–2.5 小時｜山路觀景點安全停車",
+        stay: "Alpine Junction Townhouse Apartments（15:00 入住）", stayMap: "Alpine Junction Albert Town Wanaka",
+        stops: [
+          { time: "10:00", name: "經 Omarama → Lindis Pass 山口", desc: "於山頂觀景停車場安全停車拍照（勿路邊急停）。若開進 Clay Cliffs 須注意碎石路保險規定。", map: "Lindis Pass Summit Viewpoint", tags: [{t:"info", text:"高山風景公路"}] },
+          { time: "15:00", name: "入住 Albert Town → Big Fig 晚餐", desc: "大推 Big Fig 地中海慢食蔬食（各種烤蔬菜、鷹嘴豆泥與燉菜，每日開至 20:30）。", map: "Big Fig Wanaka", tags: [{t:"veg", text:"強推奶蛋素必吃"}] }
+        ]
+      },
+      {
+        id: "d7", badge: "D7", title: "1/29（五）瓦納卡健行看景日",
+        sub: "當日約 30–40 km｜鎖定 Diamond Lake 親子健行",
+        stay: "續住 Alpine Junction Albert Town", stayMap: "Alpine Junction Albert Town Wanaka",
+        stops: [
+          { time: "09:00", name: "Diamond Lake & Lake Wanaka Lookout", desc: "建議走至 Lake Wanaka Lookout（5 km 往返 / 約 2 小時），俯瞰雙湖全景！上段無遮蔭請防曬帶水。", map: "Diamond Lake Track Carpark Wanaka", tags: [{t:"warn", text:"無遮蔭重防曬＋抓地鞋"}] },
+          { time: "12:30", name: "市區午餐＋Wanaka Tree 湖畔散步", desc: "可吃 Bombay Palace 印度咖哩或 Fedeli 蔬食外帶；雨備可加排 Puzzling World 迷宮世界。", map: "That Wanaka Tree", tags: [{t:"veg", text:"Bombay Palace / Fedeli"}] }
+        ]
+      },
+      {
+        id: "d8", badge: "D8", title: "1/30（六）瓦納卡 → Crown Range → 皇后鎮",
+        sub: "約 75–90 km｜含 Cardrona 與箭鎮順遊",
+        stay: "Turner Heights Townhouses（14:00 入住）", stayMap: "Turner Heights Townhouses Queenstown",
+        stops: [
+          { time: "10:00", name: "Crown Range Road 景觀公路", desc: "經 Cardrona 飯店打卡、山口觀景台（下山善用低速檔減速）。天氣不佳可改走較平緩的 SH6。", map: "Crown Range Summit Lookout", tags: [{t:"info", text:"下坡用低速檔"}] },
+          { time: "12:00", name: "箭鎮 Arrowtown 午間散步", desc: "順路在淘金老街吃午餐、逛小店與河畔樹蔭。", map: "Arrowtown New Zealand", tags: [{t:"veg", text:"老街咖啡輕食"}] },
+          { time: "14:30", name: "入住皇后鎮＆市區漫步", desc: "住處步行即可下山進鎮！晚上可選 The Taj 湖景印度蔬食、Yonder 或 Fergburger 素食漢堡。", map: "Yonder Queenstown", tags: [{t:"veg", text:"Yonder / The Taj / Ferg"}] }
+        ]
+      },
+      {
+        id: "d9", badge: "D9", title: "1/31（日）皇后鎮市區＋Skyline 纜車＆Luge",
+        sub: "市區移動 0–15 km｜姊弟雙雙可獨自玩遍 Luge 藍綠線",
+        stay: "續住 Turner Heights Townhouses", stayMap: "Turner Heights Townhouses Queenstown",
+        stops: [
+          { time: "09:30", name: "Skyline Gondola ＋ Luge 滑車", desc: "8 歲與 11 歲（皆 142-143cm）完全達標，可自行滑藍線與進階綠線並獨搭吊椅！強烈建議買 3-5 趟以上。", map: "Skyline Queenstown", tags: [{t:"warn", text:"提前訂家庭套票"}] },
+          { time: "13:00", name: "Bespoke Kitchen 蔬食早午餐", desc: "纜車站步行可達的高評價健康餐廳（每日開到 15:30），或去湖畔 Vudu Cafe。", map: "Bespoke Kitchen Queenstown", tags: [{t:"veg", text:"必吃健康蔬食碗"}] },
+          { time: "15:00", name: "皇后鎮花園／Kiwi Park", desc: "市區花園散步（雨天可進 Kiwi Park 看國寶奇異鳥保育秀）。", map: "Queenstown Gardens", tags: [{t:"info", text:"市區步行可達"}] }
+        ]
+      },
+      {
+        id: "d10", badge: "D10", title: "2/1（一）Glenorchy 天堂山谷景觀公路",
+        sub: "往返約 100 km｜絕美湖畔＋Mrs. Woolly's 蔬食午餐",
+        stay: "續住 Turner Heights Townhouses", stayMap: "Turner Heights Townhouses Queenstown",
+        stops: [
+          { time: "09:30", name: "Glenorchy 公路＆Bennett's Bluff", desc: "沿瓦卡蒂普湖開往北方山谷，於 Bennett's Bluff 觀景台俯瞰群山大景。", map: "Bennett's Bluff Lookout", tags: [{t:"info", text:"世界級景觀公路"}] },
+          { time: "11:00", name: "紅屋碼頭＋Glenorchy Lagoon 木棧道", desc: "平坦好走約 1 小時的濕地木棧道，雪山倒映超好拍（注意湖邊有沙蠅，先噴防蚊液）。", map: "Glenorchy Lagoon Walkway", tags: [{t:"warn", text:"留意沙蠅防蚊"}] },
+          { time: "12:30", name: "Mrs. Woolly's General Store 午餐", desc: "必吃烤茄子捲餅（Roasted Aubergine Souvlaki）與鮮蔬沙拉！飯後可開至 Paradise 柏油盡頭看河谷（勿涉水進碎石段）。", map: "Mrs Woolly's General Store Glenorchy", tags: [{t:"veg", text:"烤茄子捲餅超推"}] }
+        ]
+      },
+      {
+        id: "d11", badge: "D11", title: "2/2（二）皇后鎮 → 奧瑪魯（長途移動日）",
+        sub: "約 290 km｜含兩段休息約 5 小時",
+        stay: "ASURE Ambassador Motor Lodge（14:00 入住）", stayMap: "ASURE Ambassador Motor Lodge Oamaru",
+        stops: [
+          { time: "09:30", name: "出發經 Cromwell 水果小鎮（停 1）", desc: "於 Mrs Jones Fruit Stall 買夏季水蜜桃、櫻桃或水果冰淇淋。", map: "Mrs Jones Fruit Stall Cromwell", tags: [{t:"veg", text:"夏季水果必買"}] },
+          { time: "12:30", name: "Omarama／Kurow 午餐 → Elephant Rocks（停 2）", desc: "過 Kurow 走 SH83 可快閃免費的 Elephant Rocks 象石群（納尼亞取景地，孩子很愛）。", map: "Elephant Rocks Duntroon", tags: [{t:"info", text:"免費奇岩打卡"}] },
+          { time: "16:00", name: "入住奧瑪魯＆維多利亞街區", desc: "晚餐可去 Kaur's Indian Restaurant（豐富奶蛋素咖哩）或預約 Cucina 義式料理。", map: "Oamaru Victorian Precinct", tags: [{t:"veg", text:"Kaur's / Cucina"}] }
+        ]
+      },
+      {
+        id: "d12", badge: "D12", title: "2/3（三）奧瑪魯＋Moeraki 大圓石＋藍企鵝",
+        sub: "約 70 km｜依 2/3 退潮時刻彈性調整上午或下午順序",
+        stay: "續住 ASURE Ambassador Motor Lodge", stayMap: "ASURE Ambassador Motor Lodge Oamaru",
+        stops: [
+          { time: "依退潮", name: "Moeraki Boulders 摩拉基大圓石", desc: "務必於行前查詢 2/3 退潮時間，挑退潮前後 2 小時前往才能安全走上沙灘與大圓石合照。", map: "Moeraki Boulders Beach", tags: [{t:"warn", text:"配合退潮時段出發"}] },
+          { time: "日間", name: "Steampunk HQ 蒸汽龐克＋下午回房午休", desc: "極具想像力的奇幻機械館（全室內）；下午讓孩子睡 1-2 小時存體力應付晚場企鵝！", map: "Steampunk HQ Oamaru", tags: [{t:"info", text:"親子高好評＋雨備"}] },
+          { time: "20:00+", name: "Oamaru 藍企鵝歸巢觀賞", desc: "2 月初日落約 21:05，歸巢場次非常晚；穿最暖防風外套、保持安靜，且全程嚴禁拍照亮螢幕。", map: "Oamaru Blue Penguin Colony", tags: [{t:"warn", text:"須提前購票＋禁拍照"}] }
+        ]
+      },
+      {
+        id: "d13", badge: "D13", title: "2/4（四）奧瑪魯 → 基督城機場還車",
+        sub: "約 250 km｜含休息抓 4 小時｜15:00–17:00 還車",
+        stay: "Sudima Christchurch Airport（退房 06:45）", stayMap: "Sudima Christchurch Airport",
+        stops: [
+          { time: "09:30", name: "北上返回基督城（經 Timaru / Ashburton）", desc: "可於 Timaru Caroline Bay 公園伸展野餐，或於 Ashburton 超市補齊伴手禮。", map: "Caroline Bay Timaru", tags: [{t:"info", text:"避開長假前車潮早走"}] },
+          { time: "15:00–17:00", name: "機場旁加滿油 → 還車入住 Sudima", desc: "保留最後一張 91 加油收據；確認還車無誤後入住整理隔天託運行李。", map: "Christchurch Airport Rental Cars", tags: [{t:"warn", text:"16:00-17:00 還車同為 12 天計"}] }
+        ]
+      },
+      {
+        id: "d14", badge: "D14", title: "2/5（五）基督城 → 奧克蘭轉機 → 返抵台北",
+        sub: "09:00 NZ548 → 10:25 AKL（1h55m 轉機）→ 12:20 NZ77",
+        stay: "18:35 平安抵達桃園機場 TPE",
+        stops: [
+          { time: "06:45", name: "清晨退房前往基督城航廈", desc: "不必等 11:00 退房！報到時再三確認行李條直掛 TPE。", map: "Christchurch International Airport", tags: [{t:"warn", text:"06:45 離店勿拖延"}] },
+          { time: "10:25", name: "AKL 國內轉國際航廈（1h55m）", desc: "下機立即步行或搭接駁赴國際航廈過安檢出境，12:20 準時搭 NZ77 返台。", map: "Auckland International Airport", tags: [{t:"info", text:"直飛返家"}] }
+        ]
+      }
+    ];
+
+    const BOOKING_ITEMS = [
+      "【D-30 立刻辦】預訂基督城機場 12 天租車（選航廈內取車＋Zero Excess 全險＋玻璃輪胎險）",
+      "【已完成】4 人 NZeTA＋IVL 觀光稅已申請（收到核准後存好截圖）",
+      "【D-30 立刻辦】預訂 Oamaru Blue Penguin Colony 藍企鵝晚場家庭票（2/2 或 2/3）",
+      "【D-21 前】預訂 Dark Sky Project — The Crater Experience 觀星團（1/25，5歲+場）",
+      "【D-21 前】紐航官網 Manage Booking 確認 4 段航程皆選好「VLML 奶蛋素機上餐」",
+      "【D-14 前】預訂 Skyline Queenstown Gondola + Luge 家庭套票（1/31，建議 3-5 趟）",
+      "【D-14 前】購買紐西蘭 eSIM（Spark / One NZ 覆蓋佳）＋投保旅平險＆不便險",
+      "【D-14 前】監理站換領台灣國際駕照（IDP），檢查台灣駕照正本與護照效期",
+      "【D-7 前】下載 Google Maps 南島離線地圖＋安裝 Gaspy / MetService / CamperMate",
+      "【D-7 前】查詢 2027/2/3 Moeraki Boulders 退潮時刻表、把所有健行鞋刷洗零泥土",
+      "【D-1】起飛前 24 小時內完成 4 人 NZTD 數位入境申報＋線上報到"
+    ];
+
+    const FOOD_ITEMS = [
+      { town: "Fairlie (D2午)", name: "Fairlie Bakehouse", note: "每日 06:00–16:30｜必吃 Creamy Hearty Vegetable Pie & Vegan Pie", q: "Fairlie Bakehouse" },
+      { town: "Tekapo (D3早午)", name: "The Greedy Cow Café", note: "每日 07:30–16:00｜酪梨吐司、早午餐盤、咖啡", q: "The Greedy Cow Cafe Tekapo" },
+      { town: "Tekapo (D3晚)", name: "Kohan Restaurant", note: "週一–六晚餐營業（週日無晚餐！）｜蔬菜天婦羅／壽司，記得問不含柴魚高湯", q: "Kohan Restaurant Lake Tekapo" },
+      { town: "Mt Cook (D4午)", name: "Old Mountaineers' Cafe", note: "日間營業｜山景熱湯、素食漢堡與鬆餅", q: "Old Mountaineers Cafe Mount Cook" },
+      { town: "Twizel (D4晚)", name: "Twizel 印度料理", note: "週二 Mint Folk 只開到 15:30，D4 改吃印度 Paneer／Dal 咖哩＋烤餅", q: "Indian restaurant Twizel" },
+      { town: "Twizel (D5晚)", name: "Mint Folk & Co.", note: "週三–六開至 23:00（週一二只開白天）｜時蔬共享餐與冷壓果汁", q: "Mint Folk Co Twizel" },
+      { town: "Wanaka (D6晚)", name: "Big Fig Wānaka", note: "每日 08:00–20:30｜地中海慢食烤蔬菜與溫沙拉，親子超推！", q: "Big Fig Wanaka" },
+      { town: "Wanaka (D7午)", name: "Bombay Palace / Fedeli", note: "印度素食咖哩或鎮中心健康輕食外帶", q: "Bombay Palace Wanaka" },
+      { town: "Queenstown", name: "Bespoke Kitchen / Yonder / The Taj", note: "Bespoke（07:30–15:30）必吃健康碗；Yonder 與 The Taj 晚餐最穩", q: "Bespoke Kitchen Queenstown" },
+      { town: "Queenstown", name: "Fergburger / At Thai Cuisine", note: "Ferg 有 Sweet Lu 素漢堡；吃泰式務必註明 No fish sauce / oyster sauce", q: "At Thai Cuisine Queenstown" },
+      { town: "Glenorchy (D10午)", name: "Mrs. Woolly's General Store", note: "夏季每日營業｜必吃 Roasted Aubergine Souvlaki 烤茄子捲餅", q: "Mrs Woolly's General Store Glenorchy" },
+      { town: "Oamaru (D11–12)", name: "Kaur's Indian / Cucina", note: "Cucina 週二–六 17:00–21:00 營業（週日一休），D11/D12 皆有開！", q: "Cucina Oamaru" }
+    ];
+
+    const PACKING_ITEMS = [
+      "證件組：4 本護照＋NZeTA 截圖＋NZTD 截圖＋台灣駕照正本＋國際駕照＋租車確認單",
+      "刷洗至「完全無泥土」的運動／健行鞋（每人 1 雙，過 AKL 生物安全檢查關鍵）",
+      "排汗短袖／薄長袖＋透氣長褲／短褲（夏季白天健行用）",
+      "刷毛中層或輕羽絨外套＋防風防水連帽外殼（庫克山早鳥＋Oamaru 晚上看企鵝極冷風大）",
+      "遮陽帽＋太陽眼鏡＋SPF50+ 高係數防曬乳＋防曬護唇膏（南島紫外線極強）",
+      "行前或紐西蘭超市買：當地有效防沙蠅液（Goodbye Sandfly / Bushman）＋止癢藥膏",
+      "紐西蘭八字型轉接頭＋車用雙孔 USB-C 快充頭＋手機導航支架",
+      "行動電源與備用電池（嚴禁託運，全數放隨身手提行李）",
+      "個人常備藥、暈車藥（Crown Range / 山路用）、OK 繃與水泡貼",
+      "每人 1L 水壺＋輕便健行背包＋（選配）2 個輕便充氣汽車增高墊＋折疊購物袋"
+    ];
+
+    // Render Days
+    const daysEl = document.getElementById("daysContainer");
+    DAYS.forEach((d, idx) => {
+      const card = document.createElement("article");
+      card.className = "day-card" + (idx < 2 ? " open" : "");
+      card.id = d.id;
+      const stopsHtml = d.stops.map(s => {
+        const tagsHtml = (s.tags || []).map(tg => `<span class="tag tag-${tg.t}">${tg.text}</span>`).join("");
+        const mapHtml = s.map ? `<a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map)}" target="_blank">📍 Google Maps</a>` : "";
+        return `
+          <div class="stop">
+            <div class="stop-top"><span class="stop-time">${s.time}</span><span class="stop-name">${s.name}</span></div>
+            <div class="stop-desc">${s.desc}</div>
+            <div class="tag-row">${tagsHtml}${mapHtml}</div>
+          </div>`;
+      }).join("");
+      const stayMapHtml = d.stayMap ? `<a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.stayMap)}" target="_blank">📍 飯店導航</a>` : "";
+      card.innerHTML = `
+        <button class="day-header" type="button">
+          <div>
+            <div><span class="day-badge">${d.badge}</span><span class="day-title">${d.title}</span></div>
+            <div class="day-sub">${d.sub}</div>
+          </div>
+          <span class="chev">▼</span>
+        </button>
+        <div class="day-body">
+          ${stopsHtml}
+          <div class="stay-box"><span>🏨 <strong>住宿</strong>：${d.stay}</span>${stayMapHtml}</div>
+        </div>`;
+      card.querySelector(".day-header").addEventListener("click", () => card.classList.toggle("open"));
+      daysEl.appendChild(card);
+    });
+
+    document.getElementById("expandAll").addEventListener("click", () => {
+      document.querySelectorAll(".day-card").forEach(c => c.classList.add("open"));
+    });
+    document.getElementById("collapseAll").addEventListener("click", () => {
+      document.querySelectorAll(".day-card").forEach(c => c.classList.remove("open"));
+    });
+    document.querySelectorAll(".jump-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        const target = document.querySelector(p.getAttribute("href"));
+        if (target) target.classList.add("open");
+      });
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Render Food
+    const foodEl = document.getElementById("foodList");
+    FOOD_ITEMS.forEach(f => {
+      const row = document.createElement("div");
+      row.style.cssText = "padding:10px 0; border-bottom:1px solid #EFECE4; display:flex; justify-content:space-between; align-items:flex-start; gap:10px;";
+      row.innerHTML = `
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--terra);">${f.town}</div>
+          <div style="font-size:14.5px; font-weight:700;">${f.name}</div>
+          <div style="font-size:13px; color:var(--muted);">${f.note}</div>
+        </div>
+        <a class="map-btn" style="flex:0 0 auto; margin-top:4px;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.q)}" target="_blank">📍 導航</a>`;
+      foodEl.appendChild(row);
+    });
+
+    // Persistent Checklists
+    function setupChecklist(containerId, items, storageKey, textId, barId, defaults = {}) {
+      const el = document.getElementById(containerId);
+      let saved = { ...defaults };
+      try { saved = { ...defaults, ...JSON.parse(localStorage.getItem(storageKey) || "{}") }; } catch(e) {}
+
+      function updateProgress() {
+        const done = items.filter((_, i) => saved[i]).length;
+        document.getElementById(textId).textContent = `完成 ${done} / ${items.length}`;
+        document.getElementById(barId).style.width = `${Math.round((done / items.length) * 100)}%`;
+      }
+
+      el.innerHTML = "";
+      items.forEach((label, i) => {
+        const row = document.createElement("label");
+        row.className = "chk-item" + (saved[i] ? " checked" : "");
+        row.innerHTML = `<input type="checkbox" ${saved[i] ? "checked" : ""}/><span>${label}</span>`;
+        row.querySelector("input").addEventListener("change", (e) => {
+          saved[i] = e.target.checked;
+          row.classList.toggle("checked", e.target.checked);
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch(err) {}
+          updateProgress();
+        });
+        el.appendChild(row);
+      });
+      updateProgress();
+
+      return () => {
+        saved = {};
+        try { localStorage.removeItem(storageKey); } catch(err) {}
+        setupChecklist(containerId, items, storageKey, textId, barId);
+      };
+    }
+
+    setupChecklist("bookingChecklist", BOOKING_ITEMS, "nz2027_booking_v1", "bookingProgressText", "bookingProgressBar", { 1: true });
+    const resetPacking = setupChecklist("packingChecklist", PACKING_ITEMS, "nz2027_packing_v1", "packingProgressText", "packingProgressBar");
+    document.getElementById("resetPacking").addEventListener("click", resetPacking);
+  </script>
+</body>
+</html>
